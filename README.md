@@ -32,14 +32,14 @@ These source revisions describe the published image. New local builds use Qrysm'
 ## Build locally from main
 
 Build the generator from this checkout, with its Qrysm tools built from
-`theQRL/qrysm`'s `main` branch:
+`cyyber/qrysm`'s `main` branch:
 
 ```sh
 docker buildx build \
   --platform linux/amd64 \
   --pull \
   --no-cache-filter builder \
-  --build-arg QRYSM_GIT_REPO=https://github.com/theQRL/qrysm.git \
+  --build-arg QRYSM_GIT_REPO=https://github.com/cyyber/qrysm.git \
   --build-arg QRYSM_GIT_REF=main \
   --tag qrl-genesis-generator:local \
   --load \
