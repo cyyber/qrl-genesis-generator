@@ -26,10 +26,21 @@ GENESIS_IMAGE=qrledger/qrysm@sha256:082bc6b0be7add21f1499ecb24d428b3a3b19bfb04dd
 docker pull --platform linux/amd64 "$GENESIS_IMAGE"
 ```
 
-These source revisions describe the published image. New local builds use Qrysm's
-`main` branch as shown below.
+These source revisions describe the published image. It writes a 32-byte genesis
+`parentHash`, as that go-qrl revision expects. A go-qrl with Keccak-512 block hashes
+rejects the file with `hex string has length 64, want 128 for common.Hash512`; for
+such a client, build locally as shown below.
 
 ## Build locally from main
+
+This checkout writes a 64-byte genesis `parentHash`, for go-qrl's Keccak-512 block
+hashes. Its output needs clients that have them:
+
+- Execution client: [`cyyber/go-qrl` at `1b8d476b2234`](https://github.com/cyyber/go-qrl/commit/1b8d476b2234dfe11327e2015951b306124245a6) or later
+- Beacon/validator clients: [`cyyber/qrysm` at `68acfef16fe2`](https://github.com/cyyber/qrysm/commit/68acfef16fe2269b9d7cf6bc5bab8cdbb9f791d0) or later
+
+The go-qrl revision of the tested image rejects the file with
+`hex string has length 128, want 64 for common.Hash`.
 
 Build the generator from this checkout, with its Qrysm tools built from
 `cyyber/qrysm`'s `main` branch:
