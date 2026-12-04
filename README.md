@@ -33,11 +33,12 @@ such a client, build locally as shown below.
 
 ## Build locally from main
 
-This checkout writes a 64-byte genesis `parentHash`, for go-qrl's Keccak-512 block
-hashes. Its output needs clients that have them:
+This checkout writes a 64-byte genesis `parentHash` and `mixhash`, for go-qrl's
+Keccak-512 block hashes and 64-byte `prevRandao`, and preloads the deposit contract
+that takes a 64-byte `randao_commitment`. Its output needs clients that have them:
 
-- Execution client: [`cyyber/go-qrl` at `1b8d476b2234`](https://github.com/cyyber/go-qrl/commit/1b8d476b2234dfe11327e2015951b306124245a6) or later
-- Beacon/validator clients: [`cyyber/qrysm` at `68acfef16fe2`](https://github.com/cyyber/qrysm/commit/68acfef16fe2269b9d7cf6bc5bab8cdbb9f791d0) or later
+- Execution client: [`cyyber/go-qrl` at `706988a40295`](https://github.com/cyyber/go-qrl/commit/706988a402959859e099cfe926f8f27c26cef6bd) or later
+- Beacon/validator clients: [`cyyber/qrysm` at `666011e0f52d`](https://github.com/cyyber/qrysm/commit/666011e0f52d243724807a439d62fcb15fc951ba) or later
 
 The go-qrl revision of the tested image rejects the file with
 `hex string has length 128, want 64 for common.Hash`.
