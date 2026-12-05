@@ -35,13 +35,20 @@ such a client, build locally as shown below.
 
 This checkout writes a 64-byte genesis `parentHash` and `mixhash`, for go-qrl's
 Keccak-512 block hashes and 64-byte `prevRandao`, and preloads the deposit contract
-that takes a 64-byte `randao_commitment`. Its output needs clients that have them:
+that takes a 64-byte `randao_commitment`. That contract identifies its functions and
+its `DepositEvent` with Keccak-512: an event topic is the whole 64-byte hash of the
+event signature, and a function selector is the first four bytes of the hash of the
+function signature. Its output needs clients that have all of these:
 
-- Execution client: [`cyyber/go-qrl` at `706988a40295`](https://github.com/cyyber/go-qrl/commit/706988a402959859e099cfe926f8f27c26cef6bd) or later
-- Beacon/validator clients: [`cyyber/qrysm` at `666011e0f52d`](https://github.com/cyyber/qrysm/commit/666011e0f52d243724807a439d62fcb15fc951ba) or later
+- Execution client: [`cyyber/go-qrl` at `ae7ac66b2d91`](https://github.com/cyyber/go-qrl/commit/ae7ac66b2d914c9a2d6b1b4fa7a6af4f0cccdbc6) or later
+- Beacon/validator clients: [`cyyber/qrysm` at `a1c4b88702a5`](https://github.com/cyyber/qrysm/commit/a1c4b88702a540ed176fd582e50d3b1838f57300) or later
 
 The go-qrl revision of the tested image rejects the file with
-`hex string has length 128, want 64 for common.Hash`.
+`hex string has length 128, want 64 for common.Hash`. An older go-qrl that does load
+the file runs the contract, but its ABI tools, such as the console and generated
+bindings, still address it with Keccak-256 selectors, which the contract does not
+answer. For the same reason a Qrysm before the revision above finds no deposits: it
+cannot read the deposit count and looks for a different event topic.
 
 Build the generator from this checkout, with its Qrysm tools built from
 `cyyber/qrysm`'s `main` branch:
