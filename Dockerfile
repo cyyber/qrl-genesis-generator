@@ -1,7 +1,7 @@
 ARG QRYSM_GIT_REPO=https://github.com/cyyber/qrysm.git
 ARG QRYSM_GIT_REF=main
 
-FROM golang:1.26.5-bookworm AS builder
+FROM golang:1.26.12-bookworm AS builder
 
 ARG QRYSM_GIT_REPO
 ARG QRYSM_GIT_REF
